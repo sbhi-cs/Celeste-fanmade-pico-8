@@ -20,6 +20,8 @@ var wallcheck = false
 var bubblestate = false #for bubble work on this after making the bubble
 var bubbletimer = 0
 var bubbletimer2 = 0
+var walljumptimer = 0
+var walljumped = false
 
 signal changescreen
 
@@ -61,18 +63,24 @@ func _physics_process(delta: float) -> void:
 	# add player direction for dash, and then start level making!!!
 		
 		# Handle jump.
-	if Input.is_action_pressed("ui_up") and (is_on_floor() || coyotestate == true || is_on_wall()):
-		if is_on_wall():
-			velocity.x = (1000 * get_wall_normal().x)
+	if Input.is_action_pressed("ui_up") && (is_on_floor() || coyotestate == true || is_on_wall()) && !walljumped:
+		if is_on_wall()  && walljumptimer <= 0 && !walljumped:
+			velocity.x = (800 * get_wall_normal().x)
 			wallchecktimer = 0.28
+			walljumptimer = 0.24
+			walljumped = true
 			if Input.is_action_pressed("ui_right") || Input.is_action_pressed("ui_left"):
 				wallchecktimer = 0.45
 				velocity.x *= 1.35
 		velocity.y = jumpvelocity
 		if coyotestate == true:
 			velocity.y *= 0.9
-		
-		
+	
+	if !Input.is_action_pressed("ui_up"):
+		walljumped = false
+	
+	if walljumptimer > 0:
+		walljumptimer -= delta
 	
 	# wall physics
 	if is_on_wall():
@@ -87,13 +95,13 @@ func _physics_process(delta: float) -> void:
 		
 	if global_position.x > 960:
 		changescreen.emit()
-	elif global_position.x < 16:
-		global_position.x = 16
-	if global_position.y > 556:
+	elif global_position.x < 15:
+		global_position.x = 15
+	if global_position.y > 555:
 		Global.deaths += 1
 		global_position = Vector2(48 , 400)
-	elif global_position.y < 16:
-		global_position.y = 16
+	elif global_position.y < 15:
+		global_position.y = 15
 		
 	if previousframeonground == true && !is_on_floor() && velocity.y >= 0:
 		coyotestate = true
