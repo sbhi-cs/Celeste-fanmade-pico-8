@@ -18,6 +18,7 @@ var coyoteframes = 0.12
 var previousframeonground = true
 var wallcheck = false
 var bubblestate = false #for bubble work on this after making the bubble
+var inbubbletimer = 0
 var bubbletimer = 0
 var bubbletimer2 = 0
 var walljumptimer = 0
@@ -147,6 +148,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = (dashspeed * dashdirection.x * 1.5) # the 1.5 just makes the physics work nicer
 		velocity.y = (dashspeed * dashdirection.y * 1.4) # same with the 1.4, the physics just works nicer
 	if bubblestate == true:
+		inbubbletimer -= delta
 		velocity = Vector2(0, 0)
 		visible = false
 	
@@ -184,6 +186,8 @@ func _on_dashcrystal_collected():
 func _on_bubble_entered(bubbleposition: Vector2):
 	global_position = bubbleposition
 	bubblestate = true
+	inbubbletimer = 5
+	print("Bubble entered")
 
 func _on_bubbledash():
 	get_direction()
@@ -195,3 +199,5 @@ func _on_bubbledash():
 	bubbletimer = 0.05
 	bubbletimer2 = 0.06
 	dashcount = 0
+	if bubbletimer <= 0.1:
+		velocity *= 0.75

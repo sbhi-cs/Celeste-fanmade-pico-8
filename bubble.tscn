@@ -2,18 +2,36 @@
 
 [ext_resource type="Texture2D" uid="uid://bgnaf7j43b78o" path="res://bubble.png" id="1_n2mqj"]
 [ext_resource type="Script" uid="uid://cf6ivo1bn61fs" path="res://bubble.gd" id="2_y2db8"]
+[ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="3_4a276"]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_1gqpt"]
 radius = 3.0
 
+[sub_resource type="LabelSettings" id="LabelSettings_1gqpt"]
+font = ExtResource("3_4a276")
+font_size = 80
+font_color = Color(1, 0, 0.3019608, 1)
+
 [node name="bubble" type="Sprite2D" unique_id=1542422764]
+position = Vector2(0, 7.9999995)
 scale = Vector2(10, 10)
 texture = ExtResource("1_n2mqj")
 
 [node name="Area2D" type="Area2D" parent="." unique_id=122987111]
+position = Vector2(-2.3841858e-07, 0)
 script = ExtResource("2_y2db8")
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=2067592656]
 shape = SubResource("CircleShape2D_1gqpt")
+
+[node name="timerlabel" type="Label" parent="." unique_id=203365548]
+visible = false
+offset_left = -3.499981
+offset_top = -1.499999
+offset_right = 136.50002
+offset_bottom = 53.5
+scale = Vector2(0.04, 0.04)
+text = "TEST"
+label_settings = SubResource("LabelSettings_1gqpt")
 
 [connection signal="body_entered" from="Area2D" to="Area2D" method="_on_body_entered"]
