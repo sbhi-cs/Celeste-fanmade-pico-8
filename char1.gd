@@ -65,13 +65,14 @@ func _physics_process(delta: float) -> void:
 		# Handle jump.
 	if Input.is_action_pressed("ui_up") && (is_on_floor() || coyotestate == true || is_on_wall()) && !walljumped:
 		if is_on_wall()  && walljumptimer <= 0 && !walljumped:
-			velocity.x = (800 * get_wall_normal().x)
+			velocity.x = (850 * get_wall_normal().x)
 			wallchecktimer = 0.28
 			walljumptimer = 0.24
 			walljumped = true
 			if Input.is_action_pressed("ui_right") || Input.is_action_pressed("ui_left"):
 				wallchecktimer = 0.45
 				velocity.x *= 1.35
+		walljumped = true	
 		velocity.y = jumpvelocity
 		if coyotestate == true:
 			velocity.y *= 0.9
