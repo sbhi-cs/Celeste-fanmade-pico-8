@@ -23,6 +23,8 @@ var bubbletimer = 0
 var bubbletimer2 = 0
 var walljumptimer = 0
 var walljumped = false
+var landsquishstate = false
+var jumpsquishstate = false
 
 signal changescreen
 
@@ -112,6 +114,29 @@ func _physics_process(delta: float) -> void:
 	if coyoteframes <= 0:
 		coyotestate = false
 		coyoteframes = 0.12
+		
+	
+	if is_on_floor() && (previousframeonground == false || Input.is_action_pressed("ui_down")):
+		landsquishstate = true
+	elif (!is_on_floor() && previousframeonground == true) || (Input.is_action_pressed("ui_up") && is_on_floor()):
+		jumpsquishstate = true
+	if landsquishstate == true:
+		scale = scale.lerp(Vector2(1.8, 0.7), 0.7)
+		global_position.y += 12
+		if(scale.x > 1.72 && scale.y < 0.72):
+			landsquishstate = false
+	elif landsquishstate == false && (scale.y != 1 || scale.x != 1):
+		scale = scale.lerp(Vector2(1, 1), 0.25)
+		
+	if jumpsquishstate == true:
+		print("squish")
+		scale = scale.lerp(Vector2(0.7, 1.8), 0.7)
+		if(scale.is_equal_approx(Vector2(0.7, 1.8))):
+			jumpsquishstate = false
+			print("unsquish")
+	elif jumpsquishstate == false && (scale.y != 1 || scale.x != 1):
+		scale = scale.lerp(Vector2(1, 1), 0.25)
+		
 	previousframeonground = is_on_floor() # fix bug where you can't jump during coyote frames
 	
 	
@@ -178,7 +203,6 @@ func get_direction():
 	# for left/right
 	# this automatically assumes to not dash if player isnt actively pressing left
 	# fix this later to dash the direction the player is facing
-		
 
 func _on_dashcrystal_collected():
 	dashcount = 0
