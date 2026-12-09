@@ -115,27 +115,36 @@ func _physics_process(delta: float) -> void:
 		coyotestate = false
 		coyoteframes = 0.12
 		
-	
+	# Following code makes character squish/compress
+	# Squishes vertically when landing, horizontally when jumping
+	# The faster it goes horizontally, the more it also squishes vertically
 	if is_on_floor() && (previousframeonground == false || Input.is_action_pressed("ui_down")):
 		landsquishstate = true
-	elif (!is_on_floor() && previousframeonground == true) || (Input.is_action_pressed("ui_up") && is_on_floor()):
+	elif !is_on_floor() && coyotestate == false && velocity.y <= 0:
 		jumpsquishstate = true
+	
 	if landsquishstate == true:
-		scale = scale.lerp(Vector2(1.8, 0.7), 0.7)
-		global_position.y += 12
-		if(scale.x > 1.72 && scale.y < 0.72):
+		if(!is_on_floor):
 			landsquishstate = false
-	elif landsquishstate == false && (scale.y != 1 || scale.x != 1):
-		scale = scale.lerp(Vector2(1, 1), 0.25)
-		
-	if jumpsquishstate == true:
-		print("squish")
-		scale = scale.lerp(Vector2(0.7, 1.8), 0.7)
-		if(scale.is_equal_approx(Vector2(0.7, 1.8))):
+		scale = scale.lerp(Vector2(1.5, 0.85), 0.7)
+		global_position.y += 12
+		if scale.is_equal_approx(Vector2(1.5, 0.85)):
+			landsquishstate = false
+	elif jumpsquishstate == true:
+		if velocity.y >= 0:
+			scale = scale.lerp(Vector2(1.05, 0.95), 0.15)
+			velocity.y += 0.1
+		else:
+			scale = scale.lerp(Vector2(0.9, 1.35), 0.3)
+		if scale.is_equal_approx(Vector2(0.9, 1.35)) || scale.is_equal_approx(Vector2(1.05, 0.95)):
 			jumpsquishstate = false
-			print("unsquish")
-	elif jumpsquishstate == false && (scale.y != 1 || scale.x != 1):
+	elif landsquishstate == false && (jumpsquishstate == false || velocity.y <= 0) && (scale.y != 1 || scale.x != 1):
 		scale = scale.lerp(Vector2(1, 1), 0.25)
+	
+	# For vertical squish depending on faster horizontal
+	if !is_on_floor():
+		scale.y *= abs(1- (velocity.x*0.0001)) # idk the number felt right lol
+		
 		
 	previousframeonground = is_on_floor() # fix bug where you can't jump during coyote frames
 	
