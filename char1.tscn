@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://b2sw8hf1xybyt"]
 
 [ext_resource type="Script" uid="uid://ccxa4fu15pnh8" path="res://char1.gd" id="1_47l4n"]
+[ext_resource type="Script" uid="uid://8srcqrr5d8jm" path="res://charactercollision.gd" id="2_jftid"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1gqpt"]
 size = Vector2(30, 30)
@@ -14,3 +15,4 @@ polygon = PackedVector2Array(16, -16, -16, -16, -16, 16, 16, 16)
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=215809609]
 shape = SubResource("RectangleShape2D_1gqpt")
+script = ExtResource("2_jftid")

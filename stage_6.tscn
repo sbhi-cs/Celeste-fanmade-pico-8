@@ -38,6 +38,10 @@ sources/0 = SubResource("TileSetAtlasSource_bxg2w")
 font = ExtResource("2_oir3g")
 font_size = 75
 
+[sub_resource type="LabelSettings" id="LabelSettings_3e7vo"]
+font = ExtResource("2_oir3g")
+font_size = 30
+
 [node name="Node2D" type="Node2D" unique_id=1195950474]
 script = ExtResource("1_bxg2w")
 
@@ -284,3 +288,23 @@ position = Vector2(314, 478.00003)
 
 [node name="dashcrystal2" parent="." unique_id=883730667 instance=ExtResource("6_oir3g")]
 position = Vector2(904.00006, 502.00003)
+
+[node name="Label" type="Label" parent="." unique_id=1894301150]
+offset_left = 574.0
+offset_top = 361.0
+offset_right = 875.0
+offset_bottom = 454.0
+text = "TRY TO ONLY DASH HERE INSTEAD OF JUMP"
+label_settings = SubResource("LabelSettings_3e7vo")
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="Label2" type="Label" parent="." unique_id=711200419]
+offset_left = 701.0
+offset_top = 234.0
+offset_right = 881.0
+offset_bottom = 327.0
+text = "DON'T LAND ON THE EDGES"
+label_settings = SubResource("LabelSettings_3e7vo")
+horizontal_alignment = 1
+autowrap_mode = 2

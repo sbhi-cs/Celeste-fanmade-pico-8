@@ -25,6 +25,7 @@ var walljumptimer = 0
 var walljumped = false
 var landsquishstate = false
 var jumpsquishstate = false
+var freezeframetimer = 0
 
 signal changescreen
 
@@ -132,7 +133,7 @@ func _physics_process(delta: float) -> void:
 			landsquishstate = false
 	elif jumpsquishstate == true:
 		if velocity.y >= 0:
-			scale = scale.lerp(Vector2(1.05, 0.95), 0.15)
+			scale = scale.lerp(Vector2(1.02, 0.98), 0.15)
 			velocity.y += 0.1
 		else:
 			scale = scale.lerp(Vector2(0.9, 1.35), 0.3)
@@ -147,6 +148,7 @@ func _physics_process(delta: float) -> void:
 		
 		
 	previousframeonground = is_on_floor() # fix bug where you can't jump during coyote frames
+	
 	
 	
 	if bubbletimer <= 0 && bubbletimer2 > 0:
@@ -164,6 +166,15 @@ func _physics_process(delta: float) -> void:
 			is_dashing = true
 			dashcount += 1
 			timer = 0.15
+			freezeframetimer = 0.05
+		
+	if is_dashing == true: # || dashcount == 0: idk if this condition will work test later
+		freezeframetimer -= delta
+	
+	if freezeframetimer > 0:
+		var frame = Polygon2D.new()
+		frame.polygon = polygonchild.polygon
+		print(frame.polygon)
 	
 	if is_on_floor():
 		if groundtimer > 0:
