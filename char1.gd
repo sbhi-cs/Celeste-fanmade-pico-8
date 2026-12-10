@@ -26,6 +26,7 @@ var walljumped = false
 var landsquishstate = false
 var jumpsquishstate = false
 var freezeframetimer = 0
+var frametween
 
 signal changescreen
 
@@ -171,10 +172,22 @@ func _physics_process(delta: float) -> void:
 	if is_dashing == true: # || dashcount == 0: idk if this condition will work test later
 		freezeframetimer -= delta
 	
-	if freezeframetimer > 0:
+	if get_parent().get_script().resource_path.get_file() == "dashlessstage.gd":
+		freezeframetimer = -2
+	
+	if freezeframetimer > 0 || (velocity.length() > 500 && (dashcount == 1 || bubbletimer > 0)) || velocity.length() > 800:
 		var frame = Polygon2D.new()
 		frame.polygon = polygonchild.polygon
-		print(frame.polygon)
+		frame.scale.x = scale.x
+		frame.global_position = global_position
+		frame.color = polygonchild.color
+		frame.modulate.a = 0.7
+		get_parent().add_child(frame)
+		frametween = frame.create_tween()
+		frametween.tween_property(frame, "modulate:a", 0.0, 0.3)
+		frametween.tween_callback(frame.queue_free)
+		print(frame.global_position)
+		
 	
 	if is_on_floor():
 		if groundtimer > 0:
