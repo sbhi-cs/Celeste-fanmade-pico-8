@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dwof5pkuin0jy"]
+
+[ext_resource type="Script" uid="uid://beflo7ib1qp8c" path="res://beatblockblue.gd" id="1_7evk0"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_levqy"]
+size = Vector2(64, 64)
+
+[node name="beatblockblue" type="StaticBody2D" unique_id=1257914113]
+script = ExtResource("1_7evk0")
+
+[node name="beatblockblueshape" type="Polygon2D" parent="." unique_id=413688536]
+color = Color(0.007843138, 0.35686275, 1, 1)
+polygon = PackedVector2Array(32, -32, -32, -32, -32, 32, 32, 32)
+
+[node name="beatblockbluehitbox" type="CollisionShape2D" parent="." unique_id=847028706]
+shape = SubResource("RectangleShape2D_levqy")

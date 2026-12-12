@@ -19,6 +19,7 @@ config/icon="res://icon.svg"
 
 Global="*uid://dacy53wejhuhy"
 Eventbus="*uid://nu8blqcxy3ut"
+Beats2="*uid://3mu7jojpp62f"
 
 [display]
 

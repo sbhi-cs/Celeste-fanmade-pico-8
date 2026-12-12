@@ -145,7 +145,7 @@ func _physics_process(delta: float) -> void:
 	
 	# For vertical squish depending on faster horizontal
 	if !is_on_floor():
-		scale.y *= abs(1- (velocity.x*0.0001)) # idk the number felt right lol
+		scale.y *= (1 - abs(velocity.x*0.0001)) # idk the number felt right lol
 		
 		
 	previousframeonground = is_on_floor() # fix bug where you can't jump during coyote frames
@@ -186,7 +186,6 @@ func _physics_process(delta: float) -> void:
 		frametween = frame.create_tween()
 		frametween.tween_property(frame, "modulate:a", 0.0, 0.3)
 		frametween.tween_callback(frame.queue_free)
-		print(frame.global_position)
 		
 	
 	if is_on_floor():
