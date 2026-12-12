@@ -4,6 +4,7 @@
 [ext_resource type="PackedScene" uid="uid://beln3cci7bx2r" path="res://beatblockred.tscn" id="1_x1ggy"]
 [ext_resource type="PackedScene" uid="uid://b2sw8hf1xybyt" path="res://char1.tscn" id="2_2i6r0"]
 [ext_resource type="PackedScene" uid="uid://dwof5pkuin0jy" path="res://beatblockblue.tscn" id="3_du0rp"]
+[ext_resource type="PackedScene" uid="uid://bnq7sgfm0xf8k" path="res://metronome.tscn" id="5_p4vhy"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_1gqpt"]
 size = Vector2(915, 20)
@@ -26,3 +27,5 @@ position = Vector2(451, 356)
 [node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=620454625]
 position = Vector2(37.5, 146)
 shape = SubResource("RectangleShape2D_1gqpt")
+
+[node name="metronome" parent="." unique_id=80091201 instance=ExtResource("5_p4vhy")]

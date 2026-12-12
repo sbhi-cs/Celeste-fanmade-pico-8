@@ -1,0 +1,10 @@
+[gd_scene format=3 uid="uid://bnq7sgfm0xf8k"]
+
+[ext_resource type="AudioStream" uid="uid://dfmeg0w1do70q" path="res://kenney-interface-sounds-ad144fc2dd079cdd728bc8c7fcf9c4e64a7a7f83/kenney-interface-sounds-ad144fc2dd079cdd728bc8c7fcf9c4e64a7a7f83/addons/kenney_interface_sounds/tick_001.wav" id="1_c6xhd"]
+[ext_resource type="Script" uid="uid://dr1uoqyl8b57d" path="res://metronometickplayer.gd" id="2_0nmwk"]
+
+[node name="Node" type="Node" unique_id=80091201]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=861036786]
+stream = ExtResource("1_c6xhd")
+script = ExtResource("2_0nmwk")

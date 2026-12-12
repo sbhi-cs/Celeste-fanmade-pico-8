@@ -19,3 +19,6 @@ mono_crash.*.json
 # Font
 ByteBounce.ttf
 ByteBounce.ttf.import
+
+# Library Assets
+kenney-interface-sounds-ad144fc2dd079cdd728bc8c7fcf9c4e64a7a7f83
