@@ -9,6 +9,7 @@
 [ext_resource type="PackedScene" uid="uid://dwof5pkuin0jy" path="res://beatblockblue.tscn" id="6_10gnf"]
 [ext_resource type="PackedScene" uid="uid://beln3cci7bx2r" path="res://beatblockred.tscn" id="7_65h6o"]
 [ext_resource type="PackedScene" uid="uid://bnq7sgfm0xf8k" path="res://metronome.tscn" id="8_g8iky"]
+[ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="10_65h6o"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u71ia"]
 texture = ExtResource("2_3ttoy")
@@ -128,3 +129,8 @@ USE TIMING TO YOUR ADVANTAGE"
 label_settings = SubResource("LabelSettings_10gnf")
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("10_65h6o")]
+offset_left = 723.0
+offset_right = 852.0
+text = "placeholder"

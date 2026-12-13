@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://cylt54bxecvq5"]
+
+[ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="1_yj3ih"]
+[ext_resource type="Script" uid="uid://crxbmoem2pjsl" path="res://timerlabel.gd" id="2_xt7ah"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_1gqpt"]
+font = ExtResource("1_yj3ih")
+font_size = 30
+
+[node name="timerlabel" type="Label" unique_id=506280379]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_1gqpt")
+script = ExtResource("2_xt7ah")
