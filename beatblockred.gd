@@ -2,6 +2,8 @@ extends StaticBody2D
 
 @onready var blockpolygon = $beatblockredshape
 @onready var hitbox = $beatblockredhitbox
+
+
 func _process(delta: float) -> void:
 	
 	if Beats2.beat1:
