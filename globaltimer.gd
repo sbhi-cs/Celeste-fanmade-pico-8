@@ -11,7 +11,8 @@ func _process(delta: float) -> void:
 	
 	minutes = int(totalseconds / 60)
 	seconds = int(totalseconds - (minutes * 60))
-	milliseconds = float(totalseconds - (minutes * 60) - seconds)
-	print(minutes, " minutes ", seconds, " seconds ", snapped(milliseconds, 0.01), " milliseconds")
-	# slows down after 65 seconds for some reason?
-	# fix tomorrow
+	milliseconds = int(snapped(float(totalseconds - (minutes * 60) - seconds), 0.001) * 1000)
+	print(minutes, " minutes ", seconds, " seconds ", milliseconds, " milliseconds")
+	# bug where timer sometimes slows down?
+	# seems to happen around the 10000 terminal stuff mark
+	# im gonna remove print and test in a label instead
