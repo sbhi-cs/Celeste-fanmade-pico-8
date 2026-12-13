@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://dor43l7b5vq2r" path="res://dashcrystal.tscn" id="5_8fhee"]
 [ext_resource type="PackedScene" uid="uid://ne52pcuqu3hk" path="res://bubble.tscn" id="6_2d4lr"]
 [ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="7_mitce"]
+[ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="9_wv2ya"]
+[ext_resource type="PackedScene" uid="uid://byapgqvhjy8qs" path="res://stagetimerlabel.tscn" id="10_vstaf"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_mitce"]
 texture = ExtResource("2_xrot1")
@@ -177,14 +179,6 @@ rotation = -3.1415925
 position = Vector2(864, 112)
 rotation = -3.1415925
 
-[node name="spike44" parent="." unique_id=2027638886 instance=ExtResource("2_8fhee")]
-position = Vector2(864, 70)
-rotation = -3.1415925
-
-[node name="spike45" parent="." unique_id=1600696875 instance=ExtResource("2_8fhee")]
-position = Vector2(864, 28)
-rotation = -3.1415925
-
 [node name="spike10" parent="." unique_id=1940628714 instance=ExtResource("2_8fhee")]
 position = Vector2(192, 68)
 rotation = -3.1415925
@@ -281,3 +275,15 @@ offset_right = -543.0
 offset_bottom = -411.0
 text = "STAGE 8"
 label_settings = SubResource("LabelSettings_87lvk")
+
+[node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("9_wv2ya")]
+offset_left = 707.00006
+offset_right = 836.00006
+text = "placeholder"
+
+[node name="stagetimerlabel" parent="." unique_id=1136019019 instance=ExtResource("10_vstaf")]
+offset_left = 705.5129
+offset_top = 23.960266
+offset_right = 834.5129
+offset_bottom = 46.960266
+text = "placeholder"

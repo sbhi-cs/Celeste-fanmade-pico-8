@@ -7,6 +7,8 @@
 [ext_resource type="Texture2D" uid="uid://b78bbix5eyo21" path="res://block2.png" id="3_5nvhx"]
 [ext_resource type="PackedScene" uid="uid://dor43l7b5vq2r" path="res://dashcrystal.tscn" id="5_5nvhx"]
 [ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="7_n4c84"]
+[ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="8_a2vi0"]
+[ext_resource type="PackedScene" uid="uid://byapgqvhjy8qs" path="res://stagetimerlabel.tscn" id="9_kwjo8"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_n4c84"]
 texture = ExtResource("3_5nvhx")
@@ -37,6 +39,11 @@ sources/0 = SubResource("TileSetAtlasSource_n4c84")
 [sub_resource type="LabelSettings" id="LabelSettings_1aryo"]
 font = ExtResource("7_n4c84")
 font_size = 75
+
+[sub_resource type="LabelSettings" id="LabelSettings_tdumi"]
+font = ExtResource("7_n4c84")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
 
 [node name="Stage_4" type="Node2D" unique_id=428269341]
 script = ExtResource("1_s2iud")
@@ -134,3 +141,21 @@ offset_right = 258.0
 offset_bottom = 69.0
 text = "STAGE 4"
 label_settings = SubResource("LabelSettings_1aryo")
+
+[node name="timerlabel" parent="titlelabel" unique_id=506280379 instance=ExtResource("8_a2vi0")]
+layout_mode = 0
+offset_left = 658.4871
+offset_top = -11.0
+offset_right = 787.4871
+offset_bottom = 12.0
+text = "placeholder"
+label_settings = SubResource("LabelSettings_tdumi")
+
+[node name="stagetimerlabel" parent="titlelabel" unique_id=1136019019 instance=ExtResource("9_kwjo8")]
+layout_mode = 0
+offset_left = 657.0
+offset_top = 12.960266
+offset_right = 786.0
+offset_bottom = 35.960266
+text = "placeholder"
+label_settings = SubResource("LabelSettings_tdumi")

@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://ne52pcuqu3hk" path="res://bubble.tscn" id="5_kvtua"]
 [ext_resource type="PackedScene" uid="uid://dor43l7b5vq2r" path="res://dashcrystal.tscn" id="6_kvtua"]
 [ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="7_7qirx"]
+[ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="9_ixckt"]
+[ext_resource type="PackedScene" uid="uid://byapgqvhjy8qs" path="res://stagetimerlabel.tscn" id="10_vcv3w"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_8xocr"]
 texture = ExtResource("2_owf4u")
@@ -279,3 +281,15 @@ offset_right = 668.0
 offset_bottom = 508.0
 text = "like whats up danger"
 label_settings = SubResource("LabelSettings_1gqpt")
+
+[node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("9_ixckt")]
+offset_left = 667.00006
+offset_right = 796.00006
+text = "placeholder"
+
+[node name="stagetimerlabel" parent="." unique_id=1136019019 instance=ExtResource("10_vcv3w")]
+offset_left = 665.5129
+offset_top = 23.960266
+offset_right = 794.5129
+offset_bottom = 46.960266
+text = "placeholder"

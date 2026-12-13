@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://byapgqvhjy8qs"]
+
+[ext_resource type="Script" uid="uid://bi47cduuesl4s" path="res://stagetimerlabel.gd" id="1_1hb65"]
+[ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="1_hnwgg"]
+
+[sub_resource type="LabelSettings" id="LabelSettings_hnwgg"]
+font = ExtResource("1_hnwgg")
+font_size = 30
+
+[node name="stagetimerlabel" type="Label" unique_id=1136019019]
+offset_right = 40.0
+offset_bottom = 23.0
+label_settings = SubResource("LabelSettings_hnwgg")
+script = ExtResource("1_1hb65")

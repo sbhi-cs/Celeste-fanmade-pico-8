@@ -7,6 +7,8 @@
 [ext_resource type="PackedScene" uid="uid://b2sw8hf1xybyt" path="res://char1.tscn" id="3_fo2l6"]
 [ext_resource type="PackedScene" uid="uid://crat80tbmxx2g" path="res://spike.tscn" id="4_fo2l6"]
 [ext_resource type="PackedScene" uid="uid://dor43l7b5vq2r" path="res://dashcrystal.tscn" id="6_oir3g"]
+[ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="8_dk0c5"]
+[ext_resource type="PackedScene" uid="uid://byapgqvhjy8qs" path="res://stagetimerlabel.tscn" id="9_pggwp"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_bxg2w"]
 texture = ExtResource("2_pi7pv")
@@ -41,6 +43,11 @@ font_size = 75
 [sub_resource type="LabelSettings" id="LabelSettings_3e7vo"]
 font = ExtResource("2_oir3g")
 font_size = 30
+
+[sub_resource type="LabelSettings" id="LabelSettings_j1gpi"]
+font = ExtResource("2_oir3g")
+font_size = 30
+font_color = Color(0, 0, 0, 1)
 
 [node name="Node2D" type="Node2D" unique_id=1195950474]
 script = ExtResource("1_bxg2w")
@@ -308,3 +315,19 @@ text = "DON'T LAND ON THE EDGES"
 label_settings = SubResource("LabelSettings_3e7vo")
 horizontal_alignment = 1
 autowrap_mode = 2
+
+[node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("8_dk0c5")]
+offset_left = 122.48712
+offset_top = 6.0
+offset_right = 251.48712
+offset_bottom = 29.0
+text = "placeholder"
+label_settings = SubResource("LabelSettings_j1gpi")
+
+[node name="stagetimerlabel" parent="." unique_id=1136019019 instance=ExtResource("9_pggwp")]
+offset_left = 121.0
+offset_top = 29.960266
+offset_right = 250.0
+offset_bottom = 52.960266
+text = "placeholder"
+label_settings = SubResource("LabelSettings_j1gpi")

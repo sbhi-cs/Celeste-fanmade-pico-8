@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://b2sw8hf1xybyt" path="res://char1.tscn" id="4_ee1cl"]
 [ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="5_dm5bv"]
 [ext_resource type="Script" uid="uid://cta74b20s26n3" path="res://deathcount.gd" id="6_1dd82"]
+[ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="7_u1suy"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_slsya"]
 texture = ExtResource("3_xrljd")
@@ -1270,3 +1271,10 @@ script = ExtResource("6_1dd82")
 layout_mode = 2
 text = "PRESS CTRL+M TO RETURN BACK TO MENU"
 label_settings = SubResource("LabelSettings_xqk0y")
+
+[node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("7_u1suy")]
+offset_left = 363.0
+offset_top = 280.0
+offset_right = 492.0
+offset_bottom = 303.0
+text = "placeholder"

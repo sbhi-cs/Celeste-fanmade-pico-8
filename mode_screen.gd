@@ -13,6 +13,7 @@ func _process(delta: float) -> void:
 
 
 func _on_normalbutton_pressed() -> void:
+	Global.timerstart = true
 	get_tree().change_scene_to_file("res://stage_1.tscn")
 
 func _on_sandboxbutton_pressed() -> void:

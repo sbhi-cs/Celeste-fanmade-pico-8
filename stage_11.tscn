@@ -8,6 +8,8 @@
 [ext_resource type="PackedScene" uid="uid://ne52pcuqu3hk" path="res://bubble.tscn" id="5_qutll"]
 [ext_resource type="PackedScene" uid="uid://dor43l7b5vq2r" path="res://dashcrystal.tscn" id="6_glq42"]
 [ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="8_my8wb"]
+[ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="9_3sy6w"]
+[ext_resource type="PackedScene" uid="uid://byapgqvhjy8qs" path="res://stagetimerlabel.tscn" id="10_dcpcb"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_glq42"]
 texture = ExtResource("2_d16vx")
@@ -277,3 +279,15 @@ offset_right = 250.0
 offset_bottom = 70.0
 text = "STAGE 9"
 label_settings = SubResource("LabelSettings_3ss0y")
+
+[node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("9_3sy6w")]
+offset_left = 715.0
+offset_right = 844.0
+text = "placeholder"
+
+[node name="stagetimerlabel" parent="." unique_id=1136019019 instance=ExtResource("10_dcpcb")]
+offset_left = 713.5129
+offset_top = 23.960266
+offset_right = 842.5129
+offset_bottom = 46.960266
+text = "placeholder"
