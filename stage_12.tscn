@@ -271,7 +271,7 @@ offset_left = 450.0
 offset_top = 444.0
 offset_right = 670.0
 offset_bottom = 496.0
-text = "STAGE 10"
+text = "STAGE 12"
 label_settings = SubResource("LabelSettings_8xocr")
 
 [node name="Label" type="Label" parent="." unique_id=1303047611]

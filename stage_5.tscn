@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="7_tjls6"]
 [ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="8_f7pox"]
 [ext_resource type="PackedScene" uid="uid://byapgqvhjy8qs" path="res://stagetimerlabel.tscn" id="9_ueofd"]
+[ext_resource type="PackedScene" uid="uid://b4m8hqkq8bxtc" path="res://collectible.tscn" id="10_ueofd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_tjls6"]
 texture = ExtResource("4_tjls6")
@@ -200,3 +201,6 @@ offset_right = 515.0
 offset_bottom = 61.960266
 text = "placeholder"
 label_settings = SubResource("LabelSettings_4upbh")
+
+[node name="collectible" parent="." unique_id=515845845 instance=ExtResource("10_ueofd")]
+position = Vector2(91.677734, 95.6756)

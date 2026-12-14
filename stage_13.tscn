@@ -10,6 +10,7 @@
 [ext_resource type="PackedScene" uid="uid://beln3cci7bx2r" path="res://beatblockred.tscn" id="7_65h6o"]
 [ext_resource type="PackedScene" uid="uid://bnq7sgfm0xf8k" path="res://metronome.tscn" id="8_g8iky"]
 [ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="10_65h6o"]
+[ext_resource type="PackedScene" uid="uid://b4m8hqkq8bxtc" path="res://collectible.tscn" id="11_7a50i"]
 [ext_resource type="PackedScene" uid="uid://byapgqvhjy8qs" path="res://stagetimerlabel.tscn" id="11_g8iky"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_u71ia"]
@@ -135,6 +136,9 @@ autowrap_mode = 2
 offset_left = 715.0
 offset_right = 844.0
 text = "placeholder"
+
+[node name="collectible" parent="timerlabel" unique_id=515845845 instance=ExtResource("11_7a50i")]
+position = Vector2(-220.52301, 50.26776)
 
 [node name="stagetimerlabel" parent="." unique_id=1136019019 instance=ExtResource("11_g8iky")]
 offset_left = 713.5129

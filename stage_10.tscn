@@ -273,7 +273,7 @@ offset_left = -763.0
 offset_top = -463.0
 offset_right = -543.0
 offset_bottom = -411.0
-text = "STAGE 8"
+text = "STAGE 10"
 label_settings = SubResource("LabelSettings_87lvk")
 
 [node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("9_wv2ya")]

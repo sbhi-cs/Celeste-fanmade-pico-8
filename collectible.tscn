@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://b4m8hqkq8bxtc"]
+
+[ext_resource type="Script" uid="uid://balgdnb0btgmg" path="res://collectible.gd" id="1_rd2yi"]
+
+[node name="collectible" type="Area2D" unique_id=515845845]
+script = ExtResource("1_rd2yi")
+
+[node name="collectiblepolygon" type="Polygon2D" parent="." unique_id=1828559181]
+polygon = PackedVector2Array(-24, 12, 24, 12, 0, -24)
+
+[node name="collectiblehitbox" type="CollisionPolygon2D" parent="." unique_id=607422801]
+polygon = PackedVector2Array(-24, 12, 24, 12, 0, -24)
+
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

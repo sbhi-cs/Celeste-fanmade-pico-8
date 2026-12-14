@@ -7,6 +7,7 @@
 [ext_resource type="FontFile" uid="uid://dlgx1byao0gr" path="res://ByteBounce.ttf" id="5_dm5bv"]
 [ext_resource type="Script" uid="uid://cta74b20s26n3" path="res://deathcount.gd" id="6_1dd82"]
 [ext_resource type="PackedScene" uid="uid://cylt54bxecvq5" path="res://timerlabel.tscn" id="7_u1suy"]
+[ext_resource type="Script" uid="uid://dvjp6n1j38pr0" path="res://totalcollectiblelabel.gd" id="8_xrljd"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_slsya"]
 texture = ExtResource("3_xrljd")
@@ -1278,3 +1279,11 @@ offset_top = 280.0
 offset_right = 492.0
 offset_bottom = 303.0
 text = "placeholder"
+
+[node name="totalcollectiblelabel" parent="." unique_id=1550147722 instance=ExtResource("7_u1suy")]
+offset_left = 339.0
+offset_top = 296.0
+offset_right = 468.0
+offset_bottom = 319.0
+text = "placeholder"
+script = ExtResource("8_xrljd")

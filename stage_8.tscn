@@ -253,7 +253,7 @@ offset_left = 528.0
 offset_top = 254.0
 offset_right = 762.0
 offset_bottom = 306.0
-text = "STAGE 11"
+text = "STAGE 8"
 label_settings = SubResource("LabelSettings_bxg2w")
 
 [node name="timerlabel" parent="." unique_id=506280379 instance=ExtResource("8_nmo8f")]
